@@ -9,11 +9,11 @@
   <title>Files · Chunyu Zhang</title>
   <link rel="icon" href="favicon.png?v=apple-textured-20261005" type="image/png" sizes="128x128">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <script src="vendor/katex/katex.min.js" defer></script>
+  <link rel="stylesheet" href="vendor/raster/raster.css">
   <script src="rich.js" defer></script>
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="vendor/raster/raster.js" defer></script>
 </head>
 <body data-page="repository">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -28,6 +28,18 @@
       <button class="language-switch" type="button" data-language="zh" data-i18n="switchLanguage">Chinese</button>
     </div>
   </header>
+  <a class="container raster-view" href="vendor/raster/river.png" aria-haspopup="dialog" aria-label="Explore the raster map with the pointer or arrow keys. Open the full image.">
+    <img src="vendor/raster/river.png" width="2132" height="1592" alt="" draggable="false">
+    <span class="raster-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </span>
+  </a>
+  <dialog class="raster-full" aria-label="Full raster map">
+    <img src="vendor/raster/river.png" width="2132" height="1592" alt="A branching blue-green river network on a yellow raster map.">
+    <button class="raster-icon" type="button" aria-label="Close image" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </dialog>
   <main id="main" class="container" tabindex="-1">
     <section class="file-category" id="research" aria-labelledby="research-heading">
       <h2 id="research-heading" data-i18n="research">Research</h2>

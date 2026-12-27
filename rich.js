@@ -92,8 +92,11 @@
   }
   function typeset(element) {
     if (!globalThis.katex) return;
+    // STIX Two Math provides the glyphs and OpenType layout metrics for native
+    // MathML. Keep KaTeX's own HTML layout on browsers without MathML support.
+    const output = globalThis.CSS?.supports('math-style', 'normal') ? 'mathml' : 'htmlAndMathml';
     element.querySelectorAll('.math-source').forEach(node => {
-      try { globalThis.katex.render(node.dataset.tex, node, {throwOnError:false, displayMode:node.dataset.display === 'true', trust:false, strict:'warn'}); }
+      try { globalThis.katex.render(node.dataset.tex, node, {output, throwOnError:false, displayMode:node.dataset.display === 'true', trust:false, strict:'warn'}); }
       catch (_) { node.textContent = node.dataset.tex; }
     });
   }

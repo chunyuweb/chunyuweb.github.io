@@ -78,6 +78,34 @@
     const body=detail ? '<div class="rich-content">'+SiteRich.render(post.body[language],content.assets,language)+'</div>' : (excerpt ? '<p class="entry-summary">'+E(excerpt)+'</p>' : '')+'<a class="read-more" href="'+E(pageLink('post.html',{id:post.id}))+'">'+E(translations[language].readMore)+'</a>';
     return '<article class="update-entry"><'+(detail?'h1':'h2')+'>'+(detail?E(title):'<a href="'+E(pageLink('post.html',{id:post.id}))+'">'+E(title)+'</a>')+'</'+(detail?'h1':'h2')+'><time class="entry-date" datetime="'+E(post.date)+'">'+E(dateLabel(post.date))+'</time>'+body+'</article>';
   }
+  // Keep the TeX source visible until the local renderer is ready. The user
+  // can change languages or load a draft while the two files are in flight.
+  let loadingMath = false;
+  let mathReady = false;
+  function typesetIfNeeded(main) {
+    if (loadingMath || !main.querySelector('.math-source')) return;
+    if (mathReady) return SiteRich.typeset(main);
+    loadingMath = true;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'vendor/katex/katex.min.css';
+    const js = document.createElement('script');
+    js.src = 'vendor/katex/katex.min.js';
+    Promise.all([css, js].map(asset => new Promise((resolve, reject) => {
+      asset.onload = resolve;
+      asset.onerror = reject;
+      document.head.append(asset);
+    }))).then(() => {
+      loadingMath = false;
+      mathReady = true;
+      SiteRich.typeset(main);
+    }, () => {
+      loadingMath = false;
+      css.remove();
+      js.remove();
+      console.warn('Unable to load KaTeX. Showing the original TeX.');
+    });
+  }
   function renderContent() {
     const words=translations[language];
     let html='';
@@ -131,7 +159,7 @@
     }
     const main=document.querySelector('main');
     main.innerHTML=html;
-    SiteRich.typeset(main);
+    typesetIfNeeded(main);
   }
   function renderLanguage() {
     const words=translations[language];
