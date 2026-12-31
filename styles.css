@@ -65,6 +65,8 @@ body[data-page="updates"] .archive-link { font-size: 1rem; font-weight: 500; col
 .rich-content .math-display { display: block; overflow-x: auto; margin-block: .75rem; }
 .math-source .katex math { font-family: "STIX Two Math", "Sarasa Gothic SC", "Sarasa Gothic SC Extended", math; }
 .math-source .katex math mtext { font-family: "STIX Two Text", "Sarasa Gothic SC", "Sarasa Gothic SC Extended", serif; }
+/* Preserve \mathbf in browsers that render MathML's bold variant as ordinary italic. */
+.math-source .katex math :is(mi, mn)[mathvariant="bold"] { text-transform: none; font-family: "STIX Two Text", serif; font-weight: 700; font-style: normal; }
 .file-entry { margin-top: .6rem; }
 .file-entry p { margin: 0; }
 .file-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .45rem; }
